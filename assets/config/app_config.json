@@ -1,0 +1,9 @@
+{
+  "environment": "development",
+  "api_base_url": "http://localhost:8000",
+  "api_prefix": "/api/v1",
+  "ws_base_url": "ws://localhost:8000",
+  "connect_timeout_seconds": 10,
+  "receive_timeout_seconds": 30,
+  "poll_interval_seconds": 10
+}

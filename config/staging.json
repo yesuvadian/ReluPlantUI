@@ -1,0 +1,9 @@
+{
+  "APP_ENV": "staging",
+  "API_BASE_URL": "https://staging-api.example.com",
+  "API_PREFIX": "/api/v1",
+  "WS_BASE_URL": "wss://staging-api.example.com",
+  "API_CONNECT_TIMEOUT_SECONDS": "10",
+  "API_RECEIVE_TIMEOUT_SECONDS": "30",
+  "POLL_INTERVAL_SECONDS": "10"
+}
