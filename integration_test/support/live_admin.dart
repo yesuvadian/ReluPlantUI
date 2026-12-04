@@ -48,6 +48,24 @@ class LiveAdmin {
     return TestUser(id: id, email: email, temporaryPassword: temp);
   }
 
+  /// Creates a member with SELECTED device access to just [deviceIds] in the given organization, for tests of the
+  /// limited view. The account gets a temporary password and a ZZTEST_ name, and is switched off afterwards.
+  Future<TestUser> createMemberWithDevices({required String organizationId, required List<String> roles, required List<String> deviceIds}) async {
+    final stamp = DateTime.now().millisecondsSinceEpoch;
+    final email = 'zztest.$stamp@demo.local';
+    final temp = 'TempPass$stamp!';
+    final r = await _dio.post<Map<String, dynamic>>('/admin/organizations/$organizationId/members', data: {
+      'email': email,
+      'name': 'ZZTEST_$stamp',
+      'password': temp,
+      'roles': roles,
+      'device_access': 'SELECTED',
+      'devices': deviceIds,
+    });
+    final id = (r.data!['user_id'] ?? r.data!['id']) as String;
+    return TestUser(id: id, email: email, temporaryPassword: temp);
+  }
+
   /// Switches the account off (records are never deleted).
   Future<void> disable(TestUser user) async {
     try {

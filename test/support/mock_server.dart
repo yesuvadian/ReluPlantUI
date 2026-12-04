@@ -41,6 +41,10 @@ class MockApiServer {
   final List<Map<String, String>> deviceRequests = [];
   final List<Map<String, Object?>> history = [];
   final List<Map<String, Object?>> alertRows = [];
+  final List<Map<String, Object?>> healthRows = [];
+  final List<Map<String, Object?>> logRows = [];
+  final List<Map<String, String>> healthRequests = [];
+  final List<Map<String, String>> logRequests = [];
   final List<String> alertActions = [];
   final List<Map<String, String>> alertRequests = [];
   final List<Map<String, Object?>> healthEvents = [];
@@ -356,6 +360,25 @@ class MockApiServer {
         } else {
           out = summaryBody;
         }
+      } else if (path == '/api/v1/org/health/devices') {
+        healthRequests.add(request.uri.queryParameters);
+        final q = request.uri.queryParameters;
+        final rows = healthRows.where((d) => (q['status'] == null || d['health'] == q['status']) && (q['q'] == null || (d['name'] as String).toLowerCase().contains(q['q']!.toLowerCase()))).toList();
+        out = {
+          'scope': 'ORGANIZATION',
+          'summary': {'status': rows.any((d) => d['health'] != 'HEALTHY') ? 'RED' : 'GREEN', 'active_devices': rows.length, 'healthy_devices': rows.where((d) => d['health'] == 'HEALTHY').length, 'unhealthy_devices': rows.where((d) => d['health'] != 'HEALTHY').length, 'uncertain_devices': 0},
+          'items': rows,
+          'page': 1,
+          'page_size': 20,
+          'total': rows.length,
+          'has_more': false,
+        };
+      } else if (path == '/api/v1/org/logs') {
+        logRequests.add(request.uri.queryParameters);
+        final cursor = request.uri.queryParameters['cursor'];
+        out = cursor == null
+            ? {'items': logRows.take(3).toList(), 'has_more': logRows.length > 3, 'next_cursor': logRows.length > 3 ? 'c2' : null}
+            : {'items': logRows.skip(3).toList(), 'has_more': false, 'next_cursor': null};
       } else if (path == '/api/v1/org/alerts' && request.method == 'GET' && alertRows.isNotEmpty) {
         // A test that supplies its own alerts gets a real filtering endpoint; otherwise the canned page below answers
         // (the shared-components tests rely on it).

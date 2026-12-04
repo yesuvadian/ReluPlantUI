@@ -9,6 +9,7 @@ import 'package:relu_plant/app/navigation/nav_module.dart';
 import 'package:relu_plant/app/navigation/role_info.dart';
 import 'package:relu_plant/features/alerts/presentation/alerts_controller.dart';
 import 'package:relu_plant/features/dashboard/presentation/dashboard_controller.dart';
+import 'package:relu_plant/features/health/presentation/health_controller.dart';
 import 'package:relu_plant/features/equipment/presentation/equipment_detail_controller.dart';
 import 'package:relu_plant/features/notifications/presentation/inbox_controller.dart';
 import 'package:relu_plant/infrastructure/api/api_client.dart';
@@ -32,6 +33,7 @@ Future<void> pumpShell(
   bool dashboard = false,
   bool equipment = false,
   bool alerts = false,
+  bool health = false,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -46,6 +48,7 @@ Future<void> pumpShell(
     dashboardAutoLoadProvider.overrideWithValue(dashboard),
     equipmentAutoLoadProvider.overrideWithValue(equipment),
     alertsAutoLoadProvider.overrideWithValue(alerts),
+    healthAutoLoadProvider.overrideWithValue(health),
     ...overrides,
   ]);
   addTearDown(container.dispose);

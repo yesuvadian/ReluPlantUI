@@ -1,0 +1,22 @@
+{
+  "id": "C08",
+  "document_phase": "F11 (alerts)",
+  "title": "Alerts: list, detail, acknowledge and resolve",
+  "scope": "The alerts list from GET /org/alerts with server-side search, state and severity filters, date presets sent as opened_from and opened_to with a UTC offset, 20 per page, and a card layout on phones; the dashboard's severity links open it filtered. A detail sheet shows what fired the alert (reading, operator and limit), the recommended action, who acknowledged it and how it ended in words. Acknowledge and Resolve are offered only with the privilege and only when they can work: a critical alert never shows Resolve, because the API answers CRITICAL_DISPOSITION_APPROVAL_REQUIRED (a platform administrator closes it). Acknowledge shows a pending state, cannot be sent twice, and the row changes only after the backend confirms; Resolve needs a reason and a blank one never reaches the server. Alert frames from the inbox socket refresh the visible list, and a reconnect re-reads REST. Two real bugs were found by the live and mock integration tests and fixed: the critical banner's Acknowledge only acknowledged the inbox notification and left the real alert unacknowledged (it now acknowledges the alert first and marks the notification handled only if that succeeds), and a slow inbox read taken before an alert existed could finish after the socket delivered it and erase it, so the banner never appeared (notifications delivered during a read are now merged in). Live tests use the dev organization (no alerts) and the simulator plant (two resolved alerts, plus one real ACTIVE critical alert opened with tool/sim/open_alert.py, which the live acknowledge test acknowledges for real). Not in this chunk: health pages and the operational log (the rest of F11).",
+  "endpoints": [
+    "GET /api/v1/org/alerts (page, page_size, q, status, severity, critical, opened_from, opened_to)",
+    "POST /api/v1/org/alerts/{id}/acknowledge",
+    "POST /api/v1/org/alerts/{id}/resolve",
+    "GET /api/v1/inbox and the inbox WebSocket (alert frames, notifications)",
+    "POST /api/v1/inbox/{id}/acknowledge"
+  ],
+  "integration_files": [
+    "alerts"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots"
+}

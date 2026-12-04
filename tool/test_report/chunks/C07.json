@@ -2,7 +2,21 @@
   "id": "C07",
   "title": "Equipment list and detail (F10)",
   "scope": "The equipment list from GET /org/devices: server-side search by name or hardware id, a health filter, 20 rows per page with next-page loading, health, operating mode, site, runtime today and last reading per row, a card layout on phones, and a link from the dashboard's Unhealthy tile that opens the list already filtered. The equipment detail from GET /org/devices/{id}: header with health, operating mode and maintenance, live values polled every 30 s while visible (with units and precision from the device type's parameters, a freshness badge, and an out-of-range flag that is only a hint because the backend decides alerts), a telemetry trend with gaps for hours without readings, connectivity, and two sections loaded only when opened: recent readings (accepted packets by cursor) and health history (changes with reasons in words). A device the user cannot access answers 404 and reads as not available, never as a retry-able error. Polling pauses when hidden, never overlaps, and stops on sign-out. Live tests run against the dev organization (one device that never reported) and the simulator plant (six devices including a replaced controller). Not in this chunk: diagnostics, runtime, condition history and parameter comparison; runtime also returns RUNTIME_NOT_CONFIGURED for the simulator's device type.",
-  "endpoints": ["GET /api/v1/org/devices (page, page_size, q, health, device_type)", "GET /api/v1/org/devices/{id}", "GET /api/v1/org/reports/telemetry (hourly and daily buckets)", "GET /api/v1/org/devices/{id}/history (cursor)", "GET /api/v1/org/devices/{id}/health-events (cursor)"],
-  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
-  "shots": "shots"
+  "endpoints": [
+    "GET /api/v1/org/devices (page, page_size, q, health, device_type)",
+    "GET /api/v1/org/devices/{id}",
+    "GET /api/v1/org/reports/telemetry (hourly and daily buckets)",
+    "GET /api/v1/org/devices/{id}/history (cursor)",
+    "GET /api/v1/org/devices/{id}/health-events (cursor)"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots",
+  "integration_files": [
+    "equipment"
+  ],
+  "document_phase": "F10 (partial)"
 }

@@ -2,7 +2,23 @@
   "id": "C05",
   "title": "My settings, inbox, notifications, inbox socket and critical alert banner (F08)",
   "scope": "My settings (read-only email, display name through PATCH /me, voluntary password change, Light/Dark/System appearance saved locally with invalid values falling back to Light, notification contacts with consent, verification code, opt-out and removal for organization users, app version; no organization Settings screen). The inbox over REST (newest first, unread count with a menu badge, mark read, acknowledge) for organization users and Super Admins. The inbox WebSocket: auth frame, ready, notifications and alert frames, ping, exponential backoff with jitter, 4401 handled by refreshing the token through the shared refresher and reconnecting with the new token, 4403 stopping reconnects, a re-read of REST after every reconnect, polling fallback only while the socket is down, bounded alert-event buffer, and close on sign-out. A persistent critical alert banner (not a snackbar) that stays on every page until the alert is acknowledged or opened, with an acknowledge that shows a pending state, cannot be double-submitted and succeeds only after the backend confirms. Push token and contact repositories are built; firebase push itself is not integrated in this chunk.",
-  "endpoints": ["GET /api/v1/inbox, /inbox/unread-count, POST /inbox/{id}/read and /acknowledge", "GET /api/v1/admin/inbox and the same for Super Admins", "WS /api/v1/inbox/ws and /api/v1/admin/inbox/ws", "PATCH /api/v1/me", "GET/POST /api/v1/me/contacts, POST .../verify and .../opt-out, DELETE .../{id}", "GET/POST/DELETE /api/v1/me/push-tokens", "GET /api/v1/auth/me (name)"],
-  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
-  "shots": "shots"
+  "endpoints": [
+    "GET /api/v1/inbox, /inbox/unread-count, POST /inbox/{id}/read and /acknowledge",
+    "GET /api/v1/admin/inbox and the same for Super Admins",
+    "WS /api/v1/inbox/ws and /api/v1/admin/inbox/ws",
+    "PATCH /api/v1/me",
+    "GET/POST /api/v1/me/contacts, POST .../verify and .../opt-out, DELETE .../{id}",
+    "GET/POST/DELETE /api/v1/me/push-tokens",
+    "GET /api/v1/auth/me (name)"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots",
+  "integration_files": [
+    "notifications"
+  ],
+  "document_phase": "F08"
 }

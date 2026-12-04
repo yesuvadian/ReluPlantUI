@@ -10,6 +10,7 @@ import '../../features/authentication/presentation/login_page.dart';
 import '../../features/alerts/presentation/alerts_page.dart';
 import '../../features/dashboard/presentation/dashboard_page.dart';
 import '../../features/equipment/presentation/equipment_detail_page.dart';
+import '../../features/health/presentation/health_page.dart';
 import '../../features/equipment/presentation/equipment_list_page.dart';
 import '../../features/notifications/presentation/critical_banner.dart';
 import '../../features/notifications/presentation/inbox_controller.dart';
@@ -101,6 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 final session = ref.watch(sessionProvider);
                 if (!ModuleCatalog.allowedRoutes(session.modules).contains(route)) return const AccessDeniedPage();
                 if (route == '/org/dashboard') return DashboardPage(onOpenAlerts: ({severity}) => context.go(severity == null ? '/org/alerts' : '/org/alerts?severity=$severity'), onOpenEquipment: ({health}) => context.go(health == null ? '/org/equipment' : '/org/equipment?health=$health'));
+                if (route == '/org/health') return HealthPage(onOpenDevice: (id) => context.go('/org/equipment/$id'));
                 if (route == '/org/alerts') return AlertsPage(initialSeverity: state.uri.queryParameters['severity'], onOpenDevice: (id) => context.go('/org/equipment/$id'));
                 if (route == '/org/equipment') return EquipmentListPage(initialHealth: state.uri.queryParameters['health'], onOpen: (row) => context.go('/org/equipment/${row.id}'));
                 if (route == '/inbox') return InboxPage(onOpenAlert: (id) => context.go('/org/alerts'));

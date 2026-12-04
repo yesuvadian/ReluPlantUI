@@ -71,7 +71,8 @@ def main(chunk_file, results_dir, out_file):
     chunk = json.loads(Path(chunk_file).read_text(encoding='utf-8'))
     base = Path(results_dir)
     doc = Document()
-    doc.add_heading(f"{chunk['id']} - {chunk['title']}", 0)
+    phase = f" ({chunk['document_phase']})" if chunk.get('document_phase') else ''
+    doc.add_heading(f"{chunk['id']}{phase} - {chunk['title']}", 0)
     doc.add_paragraph(f'Generated {datetime.datetime.now():%Y-%m-%d %H:%M}. App: ReluPlantUI. '
                       f'Live runs: Windows desktop against ReluPlantAPI and its database.')
     doc.add_heading('Scope', 1)

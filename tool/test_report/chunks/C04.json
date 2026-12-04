@@ -2,7 +2,21 @@
   "id": "C04",
   "title": "Shared components (F07)",
   "scope": "Status and severity badges (icon plus text, never colour alone; separate dimensions for severity, health, alert state, operating mode and data freshness; every backend severity supported, unknown values neutral), metric cards (a missing value is a dash, never zero), loading, empty, error and stale states with a stale banner that never claims data is current, a filter bar (site, device type, equipment, date presets, refresh, export) whose options come from the backend, a date range type that sends ISO timestamps with a UTC offset and enforces the API's limits, page-number and cursor pagination with a loader that discards stale answers and keeps old data on failure, a paginated table that becomes cards on a phone and leaves sorting to the server, chart cards with line (gaps for missing data), doughnut, stacked-bar and horizontal-bar charts behind data models, CSV export that preserves the UTF-8 byte order mark and sanitizes file names, and the copy-once secret dialog (hidden by default, cannot be dismissed by tapping outside, clipboard cleared after 60 s only if it still holds the secret, removed from the widget tree on close).",
-  "endpoints": ["GET /api/v1/org/reports/alerts?format=csv (from, to with UTC offset)", "GET /api/v1/org/alerts (page envelope)", "GET /api/v1/org/devices (page envelope and plain list)", "GET /api/v1/org/logs (cursor envelope)", "GET /api/v1/admin/organizations (403 for an organization user)"],
-  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
-  "shots": "shots"
+  "endpoints": [
+    "GET /api/v1/org/reports/alerts?format=csv (from, to with UTC offset)",
+    "GET /api/v1/org/alerts (page envelope)",
+    "GET /api/v1/org/devices (page envelope and plain list)",
+    "GET /api/v1/org/logs (cursor envelope)",
+    "GET /api/v1/admin/organizations (403 for an organization user)"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots",
+  "integration_files": [
+    "components"
+  ],
+  "document_phase": "F07"
 }

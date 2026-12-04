@@ -1,0 +1,20 @@
+{
+  "id": "C09",
+  "document_phase": "F11 (health and log)",
+  "title": "Device health and the operational log",
+  "scope": "The Health page with two tabs. Device health from GET /org/health/devices: a summary (organization status GREEN or RED with Active, Healthy, Unhealthy and Uncertain counts), then each device with its health badge, the reasons in words (NO_VALID_TELEMETRY reads as No Valid Telemetry), how long it has been in that state and when it last reported (a dash when never, not 'just now'), with server-side search and a health filter and 20 per page. A user limited to selected devices gets a YOUR_DEVICES view: their counts, labelled 'Your devices only', and never an organization-wide status, because that would claim something they cannot know. The Operational log from GET /org/logs, read only when its tab is opened, newest first by cursor: health changes shown as from-to badges and alerts opening or resolving with their severity, with 24 h, 7 day and 30 day ranges sent with a UTC offset. Tests include a real limited-access user created through the API (a ZZTEST_ account limited to one simulator device, switched off afterwards) and a tenant-isolation check that the dev organization sees none of the simulator plant. Layout fix: on a phone with large text the summary and filters can be taller than the screen, so they scroll inside a bounded area and the list always keeps room.",
+  "endpoints": [
+    "GET /api/v1/org/health/devices (page, page_size, q, status)",
+    "GET /api/v1/org/health/summary",
+    "GET /api/v1/org/logs (from, to, cursor, limit)"
+  ],
+  "integration_files": [
+    "health"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots"
+}

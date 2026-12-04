@@ -38,3 +38,6 @@ GoogleService-Info.plist
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated test reports (Word files, screenshots, result logs): rebuilt by tool/test_report/run_chunk.sh
+/test_reports/

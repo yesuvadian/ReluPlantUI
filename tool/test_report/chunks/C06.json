@@ -2,7 +2,19 @@
   "id": "C06",
   "title": "Organization dashboard (F09)",
   "scope": "The organization dashboard fed by one call to GET /org/dashboard/summary: KPI tiles (equipment, healthy, unhealthy, offline, active alerts, connectivity, availability, average runtime) with percentages and units, equipment health doughnut, connectivity and availability trend with gaps for missing days, alert trend by severity, equipment runtime, manual versus automatic split, frequent faults (alert type codes shown as words), maintenance summary and a recent alerts list with severity and status badges. Each section follows the user's privileges: a section the API returns as null is not shown at all (no alert access means no alert tiles, charts or list) and is never replaced by zeros. Missing measurements are dashes, gaps and empty states, never zero. Filters are sent to the server and never applied locally; date ranges carry a UTC offset. The summary refreshes every 60 s while the page is visible, pauses in the background and on sign-out, never runs two requests at once and discards answers made stale by a filter change. A failed refresh keeps the last figures with an amber stale banner. Layouts for phone, tablet and desktop, light and dark. Live tests run against the dev organization (one device that never reported) and a simulator plant (three boilers with real readings, a critical alert, a manual-mode alert, an outage and a maintenance session; the simulator's own 21 checks passed). Also fixed: the critical banner no longer fires for a recovery notification or for an alert that has since recovered, the stale banner is amber, tables fill the page width, and the mock server no longer reuses the real dev password.",
-  "endpoints": ["GET /api/v1/org/dashboard/summary (filters site_id, device_type, device_id, from, to)", "GET /api/v1/inbox (recovery items: event ALERT_RECOVERED)", "GET /api/v1/org/alerts"],
-  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
-  "shots": "shots"
+  "endpoints": [
+    "GET /api/v1/org/dashboard/summary (filters site_id, device_type, device_id, from, to)",
+    "GET /api/v1/inbox (recovery items: event ALERT_RECOVERED)",
+    "GET /api/v1/org/alerts"
+  ],
+  "results": {
+    "unit": "unit.json",
+    "mock": "mock.json",
+    "live": "live.json"
+  },
+  "shots": "shots",
+  "integration_files": [
+    "dashboard"
+  ],
+  "document_phase": "F09"
 }
