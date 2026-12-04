@@ -1,5 +1,2 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-/// Light / dark / system preference (section 5.3). F08 persists it with shared_preferences.
-final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.system);
+// Copyright (c) 2026 ReLU Technologies Private Limited. All rights reserved.
+export '../../app/appearance/theme_preference.dart' show themeModeProvider, ThemePreference, ThemeModeNotifier;

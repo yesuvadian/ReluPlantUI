@@ -1,47 +1,61 @@
+// Copyright (c) 2026 ReLU Technologies Private Limited. All rights reserved.
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/config/app_config.dart';
 import '../../app/session/session_controller.dart';
+import 'auth_interceptor.dart';
+import 'retry_interceptor.dart';
+import 'token_refresher.dart';
 
-/// Shared dio instance for ReluPlantAPI. F04-F06 add the generated client, token refresh (single flight) and the
-/// error-envelope mapping (`{"success": false, "error": {"code", "message", "details"}}`).
-final dioProvider = Provider<Dio>((ref) {
-  final config = ref.watch(appConfigProvider);
-  final dio = Dio(BaseOptions(
-    baseUrl: config.apiUrl,
-    connectTimeout: Duration(seconds: config.connectTimeoutSeconds),
-    receiveTimeout: Duration(seconds: config.receiveTimeoutSeconds),
-    headers: {'Accept': 'application/json'},
-  ));
-  dio.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
-    final token = ref.read(sessionProvider).accessToken;
-    if (token != null) options.headers['Authorization'] = 'Bearer $token';
-    handler.next(options);
-  }));
+export '../../core/errors/api_error.dart';
+
+BaseOptions _options(AppConfig config) => BaseOptions(
+      baseUrl: config.apiUrl,
+      connectTimeout: Duration(seconds: config.connectTimeoutSeconds),
+      receiveTimeout: Duration(seconds: config.receiveTimeoutSeconds),
+      headers: {'Accept': 'application/json'},
+    );
+
+/// Test seam: a different network adapter for the clients below. Null in production (dio's default adapter).
+final httpAdapterProvider = Provider<HttpClientAdapter?>((ref) => null);
+
+/// A client with no interceptors: used for `/auth/refresh` (so a refresh can never trigger a refresh).
+final plainDioProvider = Provider<Dio>((ref) {
+  final dio = Dio(_options(ref.watch(appConfigProvider)));
+  final adapter = ref.watch(httpAdapterProvider);
+  if (adapter != null) dio.httpClientAdapter = adapter;
   return dio;
 });
 
-/// The backend's error envelope as an exception the view models can show.
-class ApiError implements Exception {
-  const ApiError({required this.status, required this.code, required this.message, this.details});
+/// The one refresher of the session. Nothing else may call `/auth/refresh`.
+final tokenRefresherProvider = Provider<TokenRefresher>((ref) {
+  return TokenRefresher(
+    plainDio: ref.watch(plainDioProvider),
+    readRefreshToken: () => ref.read(sessionProvider).refreshToken,
+    onRefreshed: (t) => ref.read(sessionProvider.notifier).tokensRefreshed(
+          accessToken: t.accessToken,
+          refreshToken: t.refreshToken,
+          expiresInSeconds: t.expiresIn,
+          homeModule: t.homeModule,
+          modules: t.modules,
+          roles: t.roles,
+          privileges: t.privileges,
+          passwordChangeRequired: t.passwordChangeRequired,
+        ),
+    onSessionEnded: () => ref.read(sessionProvider.notifier).signOut(),
+  );
+});
 
-  factory ApiError.fromResponse(Response<dynamic>? response) {
-    final body = response?.data;
-    final error = body is Map<String, dynamic> ? body['error'] as Map<String, dynamic>? : null;
-    return ApiError(
-      status: response?.statusCode ?? 0,
-      code: error?['code'] as String? ?? 'NETWORK_ERROR',
-      message: error?['message'] as String? ?? 'The server could not be reached.',
-      details: error?['details'] as Map<String, dynamic>?,
-    );
-  }
-
-  final int status;
-  final String code;
-  final String message;
-  final Map<String, dynamic>? details;
-
-  @override
-  String toString() => 'ApiError($status $code)';
-}
+/// Shared dio instance for ReluPlantAPI: bearer token, single-flight refresh, bounded GET retries.
+final dioProvider = Provider<Dio>((ref) {
+  final dio = Dio(_options(ref.watch(appConfigProvider)));
+  final adapter = ref.watch(httpAdapterProvider);
+  if (adapter != null) dio.httpClientAdapter = adapter;
+  dio.interceptors.addAll([
+    AuthInterceptor(dio: dio, accessToken: () => ref.read(sessionProvider).accessToken, refresher: ref.watch(tokenRefresherProvider),
+        onPasswordChangeRequired: () => ref.read(sessionProvider.notifier).requirePasswordChange()),
+    RetryInterceptor(dio: dio),
+  ]);
+  return dio;
+});

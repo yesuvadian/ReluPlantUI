@@ -31,10 +31,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _error = null;
     });
     try {
-      final token = await ref.read(authRepositoryProvider).login(_email.text.trim(), _password.text);
-      ref.read(sessionProvider.notifier).signedIn(accessToken: token, email: _email.text.trim());
+      final result = await ref.read(authRepositoryProvider).login(_email.text.trim(), _password.text);
+      ref.read(sessionProvider.notifier).signedIn(
+            accessToken: result.accessToken,
+            refreshToken: result.refreshToken,
+            expiresInSeconds: result.expiresIn,
+            passwordChangeRequired: result.passwordChangeRequired,
+            email: _email.text.trim(),
+            homeModule: result.homeModule,
+            modules: result.modules,
+            roles: result.roles,
+            privileges: result.privileges,
+          );
     } on ApiError catch (e) {
-      setState(() => _error = e.message);
+      setState(() => _error = e.userMessage);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

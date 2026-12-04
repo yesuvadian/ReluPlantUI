@@ -1,0 +1,8 @@
+{
+  "id": "C03",
+  "title": "Login, forced password change, guards, role switcher and error pages (F05-F06)",
+  "scope": "Forced password change (new users and resets): while the API flags password_change_required the router shows only the change-password page, deep links cannot skip it, a 403 PASSWORD_CHANGE_REQUIRED from any request redirects there, and success is reported only after the API confirms, after which the menu is reloaded from GET /auth/me. Pure redirect guards (signed out, pending password change, home redirects), module guards that show access denied for routes the user has no module for, privileges stored from the sign-in and refresh responses (can('ORG_ALERTS.ACKNOWLEDGE')), roles from the response with a role switcher that changes only the dashboard context (never the token or privileges), a router that survives session changes without resetting navigation, and shared error, offline and access-denied pages (request reference shown for support, retry). Also fixed: the shell no longer crashes for a user with fewer than two modules.",
+  "endpoints": ["POST /api/v1/auth/login (roles, privileges, password_change_required)", "POST /api/v1/auth/password", "GET /api/v1/auth/me", "POST /api/v1/auth/refresh (roles and privileges rebuilt)", "POST /api/v1/admin/organizations/{id}/members (live test data, ZZTEST_ accounts)", "PATCH /api/v1/admin/users/{id} (test accounts switched off afterwards)", "GET /api/v1/admin/organizations (403 SUPER_ADMIN_REQUIRED for an organization user)", "GET /api/v1/org/devices/{id} (404 for a record outside access)"],
+  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
+  "shots": "shots"
+}

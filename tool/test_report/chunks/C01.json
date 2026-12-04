@@ -1,0 +1,8 @@
+{
+  "id": "C01",
+  "title": "Design system and adaptive shells (F02-F03)",
+  "scope": "Design tokens (colors, dimensions, breakpoints), light and dark Material 3 themes with the industrial status colors, the backend-driven module catalog, and the adaptive shell: sidebar from 1024 px, navigation rail from 600 px, bottom bar with a More drawer under 600 px (at most five items). The shell is chosen from the modules in the sign-in response: platform users get the Super Admin shell and land on /admin/dashboard, organization users get the organization shell and land on /org/dashboard. Feature pages are placeholders until their phases. Screens are visual-checked against UI Design/Organization-Desktop-Dashboard.png and Organization-Mobile-Dashboard.png.",
+  "endpoints": ["POST /api/v1/auth/login (modules, home_module, roles in the response drive the menu)"],
+  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
+  "shots": "shots"
+}

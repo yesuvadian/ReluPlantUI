@@ -1,0 +1,8 @@
+{
+  "id": "C00",
+  "title": "Test infrastructure (login screen as the proving ground)",
+  "scope": "Proves the test pipeline on the existing login and home screens: unit tests with a fake dio adapter, mock integration tests against a local loopback API server, live integration tests on Windows desktop against the running ReluPlantAPI and its database, screenshot capture, and this Word report.",
+  "endpoints": ["POST /api/v1/auth/login"],
+  "results": {"unit": "unit.json", "mock": "mock.json", "live": "live.json"},
+  "shots": "shots"
+}
